@@ -1,19 +1,25 @@
-{% load static %} 
-<!DOCTYPE html> 
-<html lang="es"> 
-<head> 
-    <meta charset="utf-8"> 
-    <title>Muro del Grupo</title> 
-    <link rel="stylesheet" href="{% static 'estilos.css' %}"> 
-</head> 
-<body> 
-    <h1>Muro del Grupo</h1> 
-    <p>Recados de la clase</p> 
-    <button>Publicar recado</button> 
-    <ul id="lista"> 
-      <li><b>Ana:</b> hola a todos</li> 
-      <li><b>Luis:</b> ¿hay tarea?</li> 
-    </ul> 
-    <script src="{% static 'muro.js' %}"></script>
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muro del Grupo</title>
+  <link rel="stylesheet" href="{% static 'estilos.css' %}">
+</head>
+<body>
+  <h1>Muro del Grupo</h1>
+  <p>Recados de la clase</p>
+
+  <form id="formulario">
+    <input id="autor" placeholder="Tu nombre" maxlength="50" required>
+    <input id="avatar" placeholder="Tu Pokémon (ej. eevee)">
+    <textarea id="texto" placeholder="Escribe tu recado" maxlength="280" required></textarea>
+    <button type="submit">Publicar recado</button>
+  </form>
+
+  <ul id="lista"></ul>
+
+  <script src="{% static 'muro.js' %}"></script> 
 </body> 
 </html>
