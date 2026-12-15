@@ -1,0 +1,22 @@
+services:
+  base:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secreto
+      POSTGRES_DB: muro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+  muro:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgres://postgres:secreto@base:5432/muro
+      DJANGO_SUPERUSER_USERNAME: profe
+      DJANGO_SUPERUSER_PASSWORD: profe123
+      DJANGO_SUPERUSER_EMAIL: profe@example.com
+    depends_on:
+      base:
+        condition: service_healthy
